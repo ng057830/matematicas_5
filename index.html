@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aventura Matemática · 5º Primaria</title>
+
+  <!-- Tailwind (layout rápido) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Iconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tus estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+  <!-- Fondo decorativo -->
+  <div class="bg-sparkles" aria-hidden="true"></div>
+
+  <div id="app" class="app-shell w-full max-w-5xl">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="flex items-center gap-3">
+        <div class="logo-badge">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div>
+          <h1 class="title font-header">Aventura Matemática</h1>
+          <p class="subtitle">Misiones rápidas · 5º Primaria</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="btn-sound" class="chip" type="button" aria-pressed="true" title="Sonido">
+          <i class="fa-solid fa-volume-high"></i>
+          <span>Sonido</span>
+        </button>
+
+        <div class="chip chip-score" title="Puntos">
+          <i class="fa-solid fa-star"></i>
+          <span><strong id="score">0</strong> pts</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PROGRESO -->
+    <section class="app-progress">
+      <div class="progress-row">
+        <span class="progress-label"><i class="fa-solid fa-flag-checkered"></i> Progreso</span>
+        <span class="progress-meta"><span id="levelName">Explorador</span> · racha <strong id="streak">0</strong></span>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- CONTENIDO -->
+    <main id="content" class="app-content" aria-live="polite">
+      <!-- Se rellena con JS -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="app-footer hidden">
+      <button id="btn-home" class="btn btn-ghost" type="button">
+        <i class="fa-solid fa-house"></i>
+        <span>Menú</span>
+      </button>
+
+      <div class="footer-right">
+        <button id="btn-hint" class="btn btn-hint" type="button">
+          <i class="fa-solid fa-lightbulb"></i>
+          <span>Pista</span>
+        </button>
+
+        <button id="btn-solution" class="btn btn-ghost" type="button">
+          <i class="fa-solid fa-eye"></i>
+          <span>Ver solución</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- TOAST (mensajitos) -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- CONFETI -->
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
